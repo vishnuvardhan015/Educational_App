@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import AOS from 'aos'
-import { BrowserRouter, useLocation } from 'react-router-dom'
+import { HashRouter, useLocation } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
 import ScrollToTop from './components/common/ScrollToTop'
 
@@ -164,12 +164,12 @@ function MotionEnhancer() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AOSInitializer />
       <MotionEnhancer />
       <ScrollToTop />
       <AppRoutes />
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
