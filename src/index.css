@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply m-0 bg-[#fcfbff] text-slate-900 antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at top left, rgba(130, 91, 255, 0.08), transparent 24%),
+      radial-gradient(circle at top right, rgba(255, 200, 82, 0.08), transparent 20%);
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .card-glow {
+    box-shadow:
+      0 24px 70px rgba(31, 23, 73, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(rgba(124, 92, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 92, 255, 0.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .soft-ring {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.6);
+  }
+
+  .underline-yellow {
+    @apply relative inline-block;
+  }
+
+  .underline-yellow::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-2 w-full rounded-full bg-[#ffcb45] -z-10 opacity-70;
+  }
+
+  [data-tilt],
+  [data-depth],
+  [data-depth-button],
+  [data-icon-motion],
+  [data-nav-motion],
+  [data-pointer-parallax],
+  [data-magnetic],
+  [data-scroll-depth] {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  [data-tilt] {
+    transition: transform 280ms ease, box-shadow 280ms ease;
+  }
+
+  [data-depth] {
+    transition: transform 360ms ease;
+  }
+
+  [data-depth]:hover {
+    transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateZ(8px) scale(1.01);
+  }
+
+  [data-depth-button] {
+    transition: transform 260ms ease;
+  }
+
+  [data-depth-button]:hover {
+    transform: perspective(700px) translateZ(8px) scale(1.01);
+  }
+
+  [data-depth-button]:active {
+    transform: perspective(700px) translateZ(2px) scale(0.98);
+  }
+
+  [data-icon-motion] {
+    transition: transform 260ms ease;
+  }
+
+  [data-icon-motion]:hover {
+    transform: perspective(600px) rotateX(5deg) rotateY(-5deg) translateZ(6px);
+  }
+
+  [data-nav-motion] {
+    transition: transform 260ms ease;
+  }
+
+  [data-nav-motion]:hover {
+    transform: perspective(700px) translate3d(0, -1px, 8px);
+  }
+
+  [data-pointer-parallax] {
+    transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
+    transition: transform 180ms ease-out;
+  }
+
+  [data-magnetic] {
+    transition: transform 220ms ease;
+  }
+
+  [data-scroll-depth] {
+    transform: translate3d(0, var(--scroll-depth-y, 0), 0);
+    transition: transform 180ms ease-out;
+  }
+
+  [data-future-glow] {
+    position: relative;
+  }
+
+  [data-future-glow]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255, 255, 255, 0.22), transparent 34%),
+      linear-gradient(120deg, transparent 12%, rgba(255, 255, 255, 0.14), transparent 36%);
+    transform: translate3d(-18%, 0, 0);
+    transition: opacity 280ms ease, transform 700ms ease;
+  }
+
+  [data-future-glow]:hover::after {
+    opacity: 1;
+    transform: translate3d(18%, 0, 0);
+  }
+
+  [data-cinematic-reveal] {
+    transition: opacity 900ms ease, transform 900ms ease, filter 900ms ease;
+  }
+
+  [data-cinematic-reveal]:not(.aos-animate) {
+    filter: blur(6px);
+  }
+
+  [data-cinematic-reveal].aos-animate {
+    filter: blur(0);
+  }
+
+  [data-float-soft] {
+    animation: float-soft 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  [data-float-slow] {
+    animation: float-soft 10s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  [data-parallax-soft] {
+    animation: parallax-soft 12s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  [data-parallax-soft][data-pointer-parallax] {
+    animation: parallax-soft-pointer 12s ease-in-out infinite;
+  }
+
+  [data-live-float] {
+    animation: live-float 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  [data-live-breathe] {
+    animation: live-breathe 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  [data-live-breathe][data-pointer-parallax] {
+    animation: live-breathe-parallax 6s ease-in-out infinite;
+  }
+
+  @keyframes float-soft {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  @keyframes parallax-soft {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(6px, -6px, 0);
+    }
+  }
+
+  @keyframes parallax-soft-pointer {
+    0%,
+    100% {
+      transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
+    }
+    50% {
+      transform: translate3d(calc(var(--parallax-x, 0px) + 6px), calc(var(--parallax-y, 0px) - 6px), 0);
+    }
+  }
+
+  @keyframes live-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotateZ(0deg);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0) rotateZ(0.5deg);
+    }
+  }
+
+  @keyframes live-breathe {
+    0%,
+    100% {
+      transform: scale3d(1, 1, 1);
+    }
+    50% {
+      transform: scale3d(1.015, 1.015, 1);
+    }
+  }
+
+  @keyframes live-breathe-parallax {
+    0%,
+    100% {
+      transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0) scale3d(1, 1, 1);
+    }
+    50% {
+      transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0) scale3d(1.015, 1.015, 1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-float-soft],
+    [data-float-slow],
+    [data-parallax-soft],
+    [data-live-float],
+    [data-live-breathe] {
+      animation: none;
+    }
+
+    [data-tilt],
+    [data-depth],
+    [data-depth-button],
+    [data-icon-motion],
+    [data-nav-motion],
+    [data-pointer-parallax],
+    [data-magnetic],
+    [data-scroll-depth],
+    [data-cinematic-reveal] {
+      transition: none;
+    }
+
+    [data-future-glow]::after {
+      display: none;
+    }
+  }
+}
